@@ -5,7 +5,7 @@ name: Dependency review
 # (osv-scan.yml) looks at the whole resolved tree, including what Maven resolves but no manifest names.
 #
 # The advisories below are the documented exceptions of osv-scanner.toml: spring-webmvc 6.2.19 in Spring Boot 3.5.16, whose fix is
-# Enterprise-only (6.2.20) or needs Spring Boot 4 (two advisories), and the OGNL copy that MyBatis 3.5.19 embeds, whose fixed MyBatis 3.6.0 the
+# Enterprise-only (6.2.20) or needs Spring Boot 4 (two advisories), seven more of the same kind in Spring Framework, Boot and Security, and the OGNL copy that MyBatis 3.5.19 embeds, whose fixed MyBatis 3.6.0 the
 # engine cannot run on. Statement and justification (OpenVEX, vulnerable_code_not_in_execute_path):
 # https://github.com/kleash/activiti-modeler/blob/main/docs/security/vex.openvex.json (docs/security/vex.openvex.json), and SECURITY.md. Keep this list equal to osv-scanner.toml; remove an id here when it is removed there.
 
@@ -33,6 +33,6 @@ jobs:
         with:
           fail-on-severity: low
           # GHSA-pc63-qcmh-9cmg (CVE-2026-47884) and GHSA-j9f9-w8pj-32f8 (CVE-2026-47890): spring-webmvc; GHSA-crwc-vw2r-qr6m (CVE-2026-113730): OGNL
-          # inside MyBatis. See the header of this file.
-          allow-ghsas: GHSA-pc63-qcmh-9cmg, GHSA-j9f9-w8pj-32f8, GHSA-crwc-vw2r-qr6m
+          # inside MyBatis; the other seven: Spring Framework 6.2.19, Boot 3.5.16 and Security 6.5.11. See the header of this file.
+          allow-ghsas: GHSA-pc63-qcmh-9cmg, GHSA-j9f9-w8pj-32f8, GHSA-crwc-vw2r-qr6m, GHSA-cqhh-73qg-8434, GHSA-549f-4rpc-3rw9, GHSA-53cv-4frm-9p27, GHSA-96vf-qc2m-7q49, GHSA-qrf8-rpgm-gx6r, GHSA-jvvm-h938-83p5, GHSA-vj7f-9q44-g5xv
           comment-summary-in-pr: on-failure

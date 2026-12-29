@@ -84,9 +84,9 @@ In your pom, put the two BOM imports **before** Spring Boot's (the first import 
     <!-- your Spring Boot BOM (3.5.16) and the Activiti BOM, as before -->
 
     <!-- no BOM to import for these: direct entries -->
-    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-core</artifactId><version>10.1.61</version></dependency>
-    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-el</artifactId><version>10.1.61</version></dependency>
-    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-websocket</artifactId><version>10.1.61</version></dependency>
+    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-core</artifactId><version>10.1.62</version></dependency>
+    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-el</artifactId><version>10.1.62</version></dependency>
+    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-websocket</artifactId><version>10.1.62</version></dependency>
     <dependency><groupId>org.apache.commons</groupId><artifactId>commons-lang3</artifactId><version>3.18.0</version></dependency>
     <dependency><groupId>com.sun.mail</groupId><artifactId>jakarta.mail</artifactId><version>2.0.2</version></dependency>
   </dependencies>
@@ -96,7 +96,7 @@ In your pom, put the two BOM imports **before** Spring Boot's (the first import 
 | Override | Instead of (Spring Boot 3.5.16 / Activiti) | Why |
 |---|---|---|
 | `jackson-bom` 2.21.8 | 2.21.4 | eleven advisories in `jackson-core` and `jackson-databind`; also the newest 2.21 patch |
-| `tomcat-embed-*` 10.1.61 | 10.1.55 | three critical advisories (DIGEST and FORM authentication, security constraints); only if you use the embedded Tomcat |
+| `tomcat-embed-*` 10.1.62 | 10.1.55 | four critical advisories (DIGEST and FORM authentication, security constraints, rewrite rules); only if you use the embedded Tomcat |
 | `log4j-bom` 2.25.5 | 2.24.3 | `log4j-api` (only the bridge to SLF4J is on the class path) |
 | `commons-lang3` 3.18.0 | 3.17.0 | uncontrolled recursion in `ClassUtils.getClass` |
 | `com.sun.mail:jakarta.mail` 2.0.2 | 2.0.1 (via Activiti's `commons-email2-jakarta`) | SMTP injection; affects mail tasks |
