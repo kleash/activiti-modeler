@@ -148,8 +148,8 @@ Every release, starting with 1.0.0, is published to Maven Central under the grou
 **The modeler server, `activiti-modeler-server`.** Its `exec` jar is the same runnable jar as the download. To fetch it with Maven and start it (Java 25):
 
 ```bash
-mvn dependency:copy -Dartifact=io.github.kleash.activiti:activiti-modeler-server:1.0.0:jar:exec -DoutputDirectory=.
-java -jar activiti-modeler-server-1.0.0-exec.jar
+mvn dependency:copy -Dartifact=io.github.kleash.activiti:activiti-modeler-server:1.0.1:jar:exec -DoutputDirectory=.
+java -jar activiti-modeler-server-1.0.1-exec.jar
 ```
 
 **DMN in your own application, `activiti-dmn-connector`.** Only if your processes use decision tasks: Activiti 7 and later have no DMN engine of their own. Everything else the modeler exports runs on Activiti's `activiti-spring-boot-starter` without anything from this project.
@@ -158,7 +158,7 @@ java -jar activiti-modeler-server-1.0.0-exec.jar
 <dependency>
   <groupId>io.github.kleash.activiti</groupId>
   <artifactId>activiti-dmn-connector</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
 </dependency>
 ```
 

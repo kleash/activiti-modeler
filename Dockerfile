@@ -96,7 +96,7 @@ LABEL org.opencontainers.image.title="Activiti Modeler" \
       org.opencontainers.image.description="Modeler for BPMN and DMN that runs on Activiti 9, with an embedded engine" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/kleash/activiti-modeler" \
-      org.opencontainers.image.base.name="scratch (musl libc from docker.io/library/alpine:3.24.3)"
+      org.opencontainers.image.base.name="scratch (musl libc from docker.io/library/alpine:3.25.1)"
 COPY --from=runtime /rootfs/ /
 COPY --from=runtime --chown=65532:65532 /rootfs/data /data
 COPY --from=runtime --chown=65532:65532 /rootfs/home/nonroot /home/nonroot

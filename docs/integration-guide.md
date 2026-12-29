@@ -131,13 +131,13 @@ Activiti 9 OSS has no DMN engine. `activiti-dmn-connector` adds one as an Activi
   <dependency>
     <groupId>io.github.kleash.activiti</groupId>
     <artifactId>activiti-dmn-connector</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
   </dependency>
   <!-- optional: the KIE engine (business knowledge models, boxed expressions, decision services) -->
   <dependency>
     <groupId>io.github.kleash.activiti</groupId>
     <artifactId>activiti-dmn-connector-kie</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
   </dependency>
 </dependencies>
 ```
@@ -322,13 +322,13 @@ The library declares everything the host brings (Activiti, Spring Web, Spring Se
 <dependency>
   <groupId>io.github.kleash.activiti</groupId>
   <artifactId>activiti-runtime-rest-core</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
 </dependency>
 <!-- optional: with it the engine report names the DMN engine and /process-definitions/{id}/decisions lists the decisions -->
 <dependency>
   <groupId>io.github.kleash.activiti</groupId>
   <artifactId>activiti-dmn-connector</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
 </dependency>
 ```
 

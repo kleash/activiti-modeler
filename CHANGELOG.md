@@ -4,13 +4,16 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-29
+
+A security release. Nothing changes in the modeler itself.
 
 ### Security
 
 - Tomcat 10.1.62 (CVE-2026-118028).
 - Seven advisories in Spring Framework 6.2, Spring Boot 3.5 and Spring Security 6.5, whose fixes are Enterprise-only or need Spring Boot 4, were checked and do not affect the modeler. [SECURITY.md](SECURITY.md#open-vulnerabilities-and-why-they-are-accepted) says why.
-- Build tools: Vite 8.3.8, ESLint 10.16.0 and the fixed versions of `cross-spawn`, `minimatch`, `semver` and `parse5`.
+- The Docker image takes its C library (musl) from Alpine Linux 3.25.1.
+- Build tools: Node 22.24.0, Vite 8.3.8, ESLint 10.16.0 and the fixed versions of `cross-spawn`, `minimatch`, `semver` and `parse5`.
 
 ## [1.0.0] - 2026-10-29
 
