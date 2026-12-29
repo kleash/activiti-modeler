@@ -22,3 +22,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Node's major version is the one of modeler.node.version in java/activiti-modeler-server/pom.xml; the two move together, by hand.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
