@@ -87,7 +87,7 @@ Pushing a tag `v*`:
 
 How the design was built, and where the build differs from the text above, with the reason.
 
-- **`macos-13` is `macos-15-intel`.** GitHub retired the `macos-13` runner image in December 2025; `macos-15-intel` is the Intel x64 runner that replaces it. `macos-14` (arm64) is unchanged.
+- **`macos-13` is `macos-15-intel`.** GitHub retired the `macos-13` runner image in December 2025; `macos-15-intel` is the Intel x64 runner that replaces it. `macos-14` (arm64) was retired too, in 2026; `macos-15` replaces it.
 - **The KIE libraries are not in the bundle.** `activiti-dmn-connector-kie` is not a dependency of `activiti-modeler-server`: the jar carries Operaton DMN only. `THIRD-PARTY-NOTICES.md` is generated from the jar's real contents, so it lists what is there.
 - **Docker: every demo user gets the one password.** The ADR names the `modeler` user. `alice` and `bob` have weak demo passwords and reach the core API, so on a network-facing container they would be a hole; they keep their roles but share `MODELER_PASSWORD` (or the generated password).
 - **The defaults of a start without arguments are Spring default properties computed by `main`** (`StartupDefaults`), not entries in `application.properties`, and `server.port=8080` was removed from `application.properties`. Reason: default properties are the lowest precedence, so every explicit setting (argument, variable, profile file, a user's own `application.properties`) wins, and tests, which never run `main`, get none of them. The port fall back needs the check before Spring starts.

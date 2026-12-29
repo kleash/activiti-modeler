@@ -272,7 +272,7 @@ jobs:
       matrix:
         include:
           - { name: linux-x64, runner: ubuntu-latest }
-          - { name: macos-arm64, runner: macos-14 }
+          - { name: macos-arm64, runner: macos-15 }
           # macos-13 (Intel) was retired by GitHub in December 2025; macos-15-intel is its successor for x64.
           - { name: macos-x64, runner: macos-15-intel }
           - { name: windows-x64, runner: windows-latest }
