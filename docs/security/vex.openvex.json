@@ -4,8 +4,8 @@
   "author": "Activiti Modeler maintainers",
   "role": "Maintainers of the Activiti Modeler",
   "timestamp": "2026-10-27T00:00:00Z",
-  "last_updated": "2026-10-27T00:00:00Z",
-  "version": 1,
+  "last_updated": "2026-12-29T00:00:00Z",
+  "version": 2,
   "tooling": "Written by hand; checked against osv-scanner.toml by scripts/cve-scan-check.py",
   "statements": [
     {
@@ -124,6 +124,297 @@
       "status": "not_affected",
       "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
       "impact_statement": "OGNL 3.4.4 is repackaged inside org.mybatis:mybatis 3.5.19 (org.apache.ibatis.ognl). The advisory matters only to an application that evaluates attacker-controlled OGNL expressions. MyBatis evaluates OGNL only for the expressions written in mapper XML, which for the engine are packaged in the activiti-engine jar; user input supplies values, never expression text, and the server configures no custom mapper. The fixed OGNL (3.4.13 and newer) ships only in MyBatis 3.6.0, which activiti-engine 9.0.0 and 8.8.1 cannot run on (the engine fails to start with NoSuchMethodError TypeHandlerRegistry.register)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-59313",
+        "@id": "https://github.com/advisories/GHSA-cqhh-73qg-8434",
+        "description": "Spring MVC functional Server-Sent Events stream corruption.",
+        "aliases": [
+          "GHSA-cqhh-73qg-8434"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.github.kleash.activiti/activiti-modeler-server",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webmvc@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/activiti-modeler?repository_url=ghcr.io/kleash/activiti-modeler",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webmvc@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:generic/activiti-modeler-desktop",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webmvc@6.2.19"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The advisory needs Server-Sent Events sent through the functional web framework. The server has no RouterFunction and no ServerResponse, and sends no text/event-stream; its endpoints are annotated @RestController methods. The fix exists only in 6.2.20 (Enterprise Support Only) and 7.0.9 (Spring Boot 4, which no stable Activiti supports)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-59281",
+        "@id": "https://github.com/advisories/GHSA-549f-4rpc-3rw9",
+        "description": "Spring Framework cross-site scripting via EscapedErrors.",
+        "aliases": [
+          "GHSA-549f-4rpc-3rw9"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.github.kleash.activiti/activiti-modeler-server",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/activiti-modeler?repository_url=ghcr.io/kleash/activiti-modeler",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:generic/activiti-modeler-desktop",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The advisory needs an application that turns HTML escaping on for data-binding Errors and renders the field errors in a page. The server uses no Errors, BindingResult or htmlEscape and renders no pages. The fix exists only in 6.2.20 (Enterprise Support Only) and 7.0.9 (Spring Boot 4, which no stable Activiti supports)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-47889",
+        "@id": "https://github.com/advisories/GHSA-53cv-4frm-9p27",
+        "description": "Spring Framework Jetty reactive adapter drops the SameSite response-cookie attribute.",
+        "aliases": [
+          "GHSA-53cv-4frm-9p27"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.github.kleash.activiti/activiti-modeler-server",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/activiti-modeler?repository_url=ghcr.io/kleash/activiti-modeler",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:generic/activiti-modeler-desktop",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The advisory needs WebFlux on the Jetty 12 Core adapter. The server is Spring MVC on Tomcat: neither WebFlux nor Jetty is in the jar, and it is stateless and sets no cookies. The fix exists only in 6.2.20 (Enterprise Support Only) and 7.0.9 (Spring Boot 4, which no stable Activiti supports)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-59282",
+        "@id": "https://github.com/advisories/GHSA-96vf-qc2m-7q49",
+        "description": "Spring Framework denial of service via unbounded list growth in data binding.",
+        "aliases": [
+          "GHSA-96vf-qc2m-7q49"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.github.kleash.activiti/activiti-modeler-server",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/activiti-modeler?repository_url=ghcr.io/kleash/activiti-modeler",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:generic/activiti-modeler-desktop",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The advisory needs user-supplied property paths applied to an object that holds a List whose get() creates elements on demand. No endpoint binds request parameters to an object (they take simple parameters and JSON bodies). The scenario runner reads properties that a scenario names from the BPMN model (ModelExpectChecker, BeanWrapper), and every list of that model is a java.util.ArrayList, whose get() throws for an index out of range. The fix exists only in 6.2.20 (Enterprise Support Only) and 7.0.9 (Spring Boot 4, which no stable Activiti supports)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-59414",
+        "@id": "https://github.com/advisories/GHSA-qrf8-rpgm-gx6r",
+        "description": "Spring Boot request matchers may allow authorization bypass through trailing-slash path normalization.",
+        "aliases": [
+          "GHSA-qrf8-rpgm-gx6r"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.github.kleash.activiti/activiti-modeler-server",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.5.16"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.5.16"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/activiti-modeler?repository_url=ghcr.io/kleash/activiti-modeler",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.5.16"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.5.16"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:generic/activiti-modeler-desktop",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.5.16"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.5.16"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The advisory is about matchers made by EndpointRequest and PathRequest. The server's one security chain (ModelerSecurityConfiguration) matches plain path patterns and uses neither; Spring Boot's own use of them is off, because that chain replaces the actuator's default one and the H2 console is disabled. Checked on the 1.0.0 jar: /api/engine/ answers 401 like /api/engine. The fix exists only in 3.5.18 (Enterprise Support Only) and 4.0.10 (Spring Boot 4, which no stable Activiti supports)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-59273",
+        "@id": "https://github.com/advisories/GHSA-jvvm-h938-83p5",
+        "description": "Spring Security ELRequestMatcher permits code execution through unrestricted SpEL evaluation.",
+        "aliases": [
+          "GHSA-jvvm-h938-83p5"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.github.kleash.activiti/activiti-modeler-server",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/activiti-modeler?repository_url=ghcr.io/kleash/activiti-modeler",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:generic/activiti-modeler-desktop",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The advisory needs untrusted input bound to a bean property of the type ELRequestMatcher. The server has no such property, does not use ELRequestMatcher and binds no request parameters to beans. The fix exists only in 6.5.12 (Enterprise Support Only) and 7.0.9 (Spring Boot 4, which no stable Activiti supports)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-59276",
+        "@id": "https://github.com/advisories/GHSA-vj7f-9q44-g5xv",
+        "description": "Spring Security uses non-constant-time comparisons for security-sensitive values.",
+        "aliases": [
+          "GHSA-vj7f-9q44-g5xv"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.github.kleash.activiti/activiti-modeler-server",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-core@6.5.11"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/activiti-modeler?repository_url=ghcr.io/kleash/activiti-modeler",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-core@6.5.11"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:generic/activiti-modeler-desktop",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-core@6.5.11"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The affected classes are DigestAuthenticationFilter, KeyBasedPersistenceTokenService, two Password4j password encoders and InMemoryOAuth2AuthorizationService. The server uses HTTP Basic and none of them. The fix exists only in 6.5.12 (Enterprise Support Only) and 7.0.7 (Spring Boot 4, which no stable Activiti supports)."
     }
   ]
 }
