@@ -2,7 +2,7 @@
 
 | File | What it is |
 |---|---|
-| [`vex.openvex.json`](vex.openvex.json) | The published statement of the vulnerabilities that are open in a release and why this project is not affected (two `spring-webmvc` advisories and the OGNL copy inside MyBatis), in [OpenVEX](https://openvex.dev/) (status `not_affected`; justifications `vulnerable_code_not_in_execute_path` and `vulnerable_code_cannot_be_controlled_by_adversary`). It is attached to every release as `activiti-modeler.openvex.json`, next to the CycloneDX SBOMs |
+| [`vex.openvex.json`](vex.openvex.json) | The published statement of the vulnerabilities that are open in a release and why this project is not affected (nine advisories in Spring Framework, Boot and Security, and the OGNL copy inside MyBatis), in [OpenVEX](https://openvex.dev/) (status `not_affected`; justifications `vulnerable_code_not_in_execute_path` and `vulnerable_code_cannot_be_controlled_by_adversary`). It is attached to every release as `activiti-modeler.openvex.json`, next to the CycloneDX SBOMs |
 | [`/osv-scanner.toml`](../../osv-scanner.toml) | The machine-enforced copy: the OSV scan fails on every advisory that is not listed there. OSV-Scanner has no VEX input, so the two files are kept equal by `scripts/cve-scan-check.py` |
 
 The human-readable version, with the evidence, is in [SECURITY.md](../../SECURITY.md#open-vulnerabilities-and-why-they-are-accepted).
